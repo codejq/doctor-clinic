@@ -102,6 +102,7 @@ jobs:
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           track: production
           status: completed
+          whatsNewDirectory: distribution/whatsnew
       - name: Clean up signing files
         if: always()
         run: rm -f android/key.properties android/app/upload-keystore

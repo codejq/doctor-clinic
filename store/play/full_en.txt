@@ -1,0 +1,43 @@
+Quantum Clinic is free clinic management for one doctor or a clinic with several. It works fully offline: patients, visits, prescriptions and invoices stay in a database on your phone or tablet. Arabic and English, for the screens and for every printout.
+
+PATIENT FILES
+• Automatic file number, ID or iqama number with the check digit verified, nationality, age, blood group
+• Allergies shown in red everywhere, chronic conditions, emergency contact
+• Insurance company, policy and member number
+• One screen per patient: visits, prescriptions, lab and imaging, invoices, appointments and balance
+
+APPOINTMENTS AND THE WAITING ROOM
+• Book by doctor, date, time and visit type, with warnings for double bookings
+• Booking confirmations and reminders by WhatsApp or email, with your own wording
+• Check patients in with a queue number, add walk-ins and call the next one in
+
+VISITS AND PRESCRIPTIONS
+• Vital signs with BMI, complaint, examination, diagnosis with ICD code, plan and follow-up
+• Medicines from your own list, repeat the last prescription in one tap
+• Prescriptions on A4 with the clinic header, the doctor's licence, the patient's allergies and a stamp area; send the PDF or a WhatsApp message
+• Lab and imaging orders and results, and medical reports on A4
+• Print in English from an Arabic app, or the other way round
+
+BILLING AND INSURANCE
+• Services and supplies with stock; a visit's bill starts with the doctor's fee
+• Insurance coverage percent and copay cap: the bill splits into the insurance and patient shares
+• A4 invoices and 80 mm or 58 mm receipts with your logo
+
+SAUDI ARABIA (ZATCA)
+• Simplified tax invoices with the QR code
+• Phase 2 (Fatoora): connect with an OTP, invoices are signed on the device and reported
+• Zero-rated private healthcare for Saudi citizens
+
+REPORTS
+• Doctors (visits, revenue, commission), patients, no-shows, diagnoses and top medicines, insurance claims, and financial, tax, expense and stock reports, with PDF export
+
+ALSO
+• Expenses, purchases and suppliers
+• Backup and restore of the whole database to one file
+• Also available for Windows
+
+PRIVATE BY DESIGN
+• No accounts, no ads, no tracking
+• Your records stay on your device; they leave it only when you print, share, back up or report an invoice to ZATCA
+
+Need branches, accounting or more users? See Quantum Billing (quantum-billing.com), from the same team.
