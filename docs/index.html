@@ -416,10 +416,6 @@ lb.addEventListener('touchend', e => {
   if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
 });
 
-// Language: ?lang=ar (or the old #ar link), then the last choice, then the browser's language.
-const q = location.hash === '#ar' ? 'ar' : new URLSearchParams(location.search).get('lang');
-let saved = null; try { saved = localStorage.getItem('qa_lang'); } catch (e) {}
-setLang(q === 'ar' || q === 'en' ? q : saved || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'), false);
 
 const AVAIL = ["ar-appointments", "ar-home", "ar-lab_imaging", "ar-patient_file", "ar-patients", "ar-prescription", "ar-prescriptions", "ar-queue", "en-appointments", "en-home", "en-lab_imaging", "en-patient_file", "en-patients", "en-prescription", "en-prescriptions", "en-queue"];
 {
