@@ -157,18 +157,25 @@ class _HomeScreenState extends State<HomeScreen> {
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(
                         onTap: () => _open(t.$4),
-                        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                          IconBadge(t.$1, t.$2, size: 52),
-                          const SizedBox(height: 8),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                            child: Text(tr(t.$3),
-                                textAlign: TextAlign.center,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontWeight: FontWeight.w600)),
-                          ),
-                        ]),
+                        // The icon grows with the tile, so wide Windows screens
+                        // don't show a small icon in a big empty card.
+                        child: LayoutBuilder(builder: (context, c) {
+                          final side = c.biggest.shortestSide;
+                          final icon = (side * 0.42).clamp(52.0, 96.0);
+                          final font = (side * 0.085).clamp(14.0, 18.0);
+                          return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                            IconBadge(t.$1, t.$2, size: icon),
+                            SizedBox(height: icon * 0.16),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 4),
+                              child: Text(tr(t.$3),
+                                  textAlign: TextAlign.center,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: font)),
+                            ),
+                          ]);
+                        }),
                       ),
                     ),
                 ],
