@@ -2,6 +2,8 @@
 
 A clinic management app for Android and Windows, for one doctor or a clinic with several. It runs fully offline: patients, visits, prescriptions and invoices stay in a database on the phone, tablet or PC.
 
+**Website:** https://codejq.github.io/doctor-clinic/ · [Privacy policy](https://codejq.github.io/doctor-clinic/privacy.html)
+
 **Languages:** English and العربية (right-to-left), for the screens and for every printout.
 
 ## Features
