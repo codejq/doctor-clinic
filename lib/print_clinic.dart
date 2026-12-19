@@ -10,6 +10,7 @@ import 'clinic.dart';
 import 'db.dart';
 import 'models.dart';
 import 'receipt.dart';
+import 'screens/pdf_preview.dart';
 
 /// A4 printouts for the patient: prescription, medical report and lab or
 /// imaging request. They use the print language from Settings, which can
@@ -327,7 +328,7 @@ Future<Uint8List> labResultPdf(LabOrder o) async {
       ]);
 }
 
-Future<void> printPdf(Uint8List bytes, String name) =>
-    Printing.layoutPdf(onLayout: (_) async => bytes, name: name, format: PdfPageFormat.a4);
+/// Every clinic paper opens in the preview first; print or share from there.
+Future<void> printPdf(Uint8List bytes, String name, {String? title}) => previewPdf(bytes, name, title: title);
 
 Future<void> sharePdf(Uint8List bytes, String name) => Printing.sharePdf(bytes: bytes, filename: '$name.pdf');

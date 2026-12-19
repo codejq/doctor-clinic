@@ -140,7 +140,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
         _docs = docs;
       });
     }
-    if (first && s != null && widget.justSold && app.autoPrint) printReceipt(s);
+    if (first && s != null && widget.justSold && app.autoPrint) printReceipt(s, direct: true);
   }
 
   Future<void> _void() async {

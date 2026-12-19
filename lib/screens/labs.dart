@@ -168,7 +168,7 @@ class _LabOrderFormState extends State<LabOrderForm> {
           onPressed: () async {
             final saved = await _save();
             if (saved.isEmpty || !context.mounted) return;
-            await printPdf(await labRequestPdf(saved, diagnosis: widget.diagnosis), 'lab-request');
+            await printPdf(await labRequestPdf(saved, diagnosis: widget.diagnosis), 'lab-request', title: tr('lab_request'));
             if (context.mounted) Navigator.pop(context, saved);
           },
           icon: const Icon(Icons.print_rounded),
@@ -241,13 +241,13 @@ class LabOrderTile extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.print_rounded),
               title: Text(tr('print_request')),
-              onTap: () => run(() async => printPdf(await labRequestPdf([o]), 'lab-request')),
+              onTap: () => run(() async => printPdf(await labRequestPdf([o]), 'lab-request', title: tr('lab_request'))),
             ),
             if (o.status == 'done')
               ListTile(
                 leading: const Icon(Icons.description_rounded),
                 title: Text(tr('print_result')),
-                onTap: () => run(() async => printPdf(await labResultPdf(o), 'lab-result')),
+                onTap: () => run(() async => printPdf(await labResultPdf(o), 'lab-result', title: tr(o.kind == 'lab' ? 'lab_result' : 'imaging_result'))),
               ),
             if (showPatient)
               ListTile(

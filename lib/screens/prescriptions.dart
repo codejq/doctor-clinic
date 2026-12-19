@@ -249,7 +249,7 @@ Future<void> prescriptionActions(BuildContext context, Prescription rx) async {
           title: Text(tr('print_a4')),
           onTap: () {
             Navigator.pop(ctx);
-            printPdf(bytes, name);
+            printPdf(bytes, name, title: tr('prescription'));
           },
         ),
         ListTile(

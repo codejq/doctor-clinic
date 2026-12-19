@@ -155,13 +155,13 @@ class _VisitScreenState extends State<VisitScreen> {
         final saved = await Db.prescription(_rx!.id!);
         if (saved != null && mounted) await prescriptionActions(context, saved);
       case 'report':
-        await printPdf(await medicalReportPdf(v), 'medical-report-${v.id}');
+        await printPdf(await medicalReportPdf(v), 'medical-report-${v.id}', title: tr('medical_report'));
       case 'labs':
         if (_labs.isEmpty) {
           toast(context, tr('no_tests'));
           return;
         }
-        await printPdf(await labRequestPdf(_labs, diagnosis: v.diagnosis), 'lab-request-${v.id}');
+        await printPdf(await labRequestPdf(_labs, diagnosis: v.diagnosis), 'lab-request-${v.id}', title: tr('lab_request'));
     }
   }
 

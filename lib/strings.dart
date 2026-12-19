@@ -90,6 +90,7 @@ class S {
     'note': ['Note', 'ملاحظة'],
     'sale_saved': ['Invoice saved', 'تم حفظ الفاتورة'],
     'print': ['Print', 'طباعة'],
+    'preview': ['Preview', 'معاينة'],
     'share': ['Share', 'مشاركة'],
     'new_sale': ['New invoice', 'فاتورة جديدة'],
     'clear_cart': ['Clear the bill', 'تفريغ الفاتورة'],

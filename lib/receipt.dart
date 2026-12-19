@@ -9,6 +9,7 @@ import 'package:printing/printing.dart';
 import 'app_state.dart';
 import 'db.dart';
 import 'models.dart';
+import 'screens/pdf_preview.dart';
 import 'zatca.dart';
 
 pw.Font? _font;
@@ -337,13 +338,13 @@ Future<Uint8List> invoiceA4Pdf(Sale s) async {
 }
 
 Future<void> printInvoiceA4(Sale s) async {
-  final bytes = await invoiceA4Pdf(s);
-  await Printing.layoutPdf(onLayout: (_) async => bytes, name: 'invoice-${s.id}', format: PdfPageFormat.a4);
+  await previewPdf(await invoiceA4Pdf(s), 'invoice-${s.id}', title: '${tr('invoice')} #${s.id}');
 }
 
 /// Shares a generic A4 report.
+/// Opens a generic A4 report in the preview, to print or share.
 Future<void> sharePdfReport(String title, List<(String, List<(String, String)>)> sections) async {
-  await Printing.sharePdf(bytes: await reportPdf(title, sections), filename: 'report.pdf');
+  await previewPdf(await reportPdf(title, sections), 'report', title: title);
 }
 
 /// A generic A4 report: a title and sections of (label, value) rows.
@@ -379,9 +380,15 @@ Future<Uint8List> reportPdf(String title, List<(String, List<(String, String)>)>
   return doc.save();
 }
 
-Future<void> printReceipt(Sale s) async {
+/// Opens the receipt in the preview; [direct] sends it straight to the
+/// printer (auto print after a sale).
+Future<void> printReceipt(Sale s, {bool direct = false}) async {
   final bytes = await receiptPdf(s);
-  await Printing.layoutPdf(onLayout: (_) async => bytes, name: 'invoice-${s.id}', format: _format());
+  if (direct) {
+    await Printing.layoutPdf(onLayout: (_) async => bytes, name: 'invoice-${s.id}', format: _format());
+    return;
+  }
+  await previewPdf(bytes, 'invoice-${s.id}', title: '${tr('invoice')} #${s.id}', format: _format());
 }
 
 Future<void> shareReceipt(Sale s) async {
